@@ -7,6 +7,7 @@ export default function Account() {
   const navigate = useNavigate()
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState("")
 
   useEffect(() => {
     const token = localStorage.getItem("access_token")
@@ -14,14 +15,21 @@ export default function Account() {
       setLoading(false)
       return
     }
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"
     fetch(`${import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"}/get-user`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then(async (response) => {
-        if (!response.ok) throw new Error("Session expired")
-        setUser(await response.json())
+        const payload = await response.json().catch(() => ({}))
+        if (!response.ok) throw new Error(payload.detail || "Unable to load your account")
+        setUser(payload)
       })
-      .catch(() => localStorage.removeItem("access_token"))
+      .catch((requestError) => {
+        setError(requestError.message || `Unable to connect to ${apiBaseUrl}`)
+        if (requestError.message === "Invalid token" || requestError.message === "Could not validate credentials") {
+          localStorage.removeItem("access_token")
+        }
+      })
       .finally(() => setLoading(false))
   }, [])
 
@@ -42,6 +50,13 @@ export default function Account() {
         <section className="glass-panel rounded-[28px] p-6">
           {loading ? (
             <p className="text-muted-foreground">Loading account...</p>
+          ) : error ? (
+            <div>
+              <h2 className="text-xl font-semibold text-foreground">Account unavailable</h2>
+              <p role="alert" className="mt-2 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm font-medium text-destructive">
+                {error}
+              </p>
+            </div>
           ) : user ? (
             <>
               <div className="flex items-center gap-4">
