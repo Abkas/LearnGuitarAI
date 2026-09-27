@@ -1,4 +1,9 @@
-# Ignore the NORMAL MODELS folder
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+.env
+.venv/# Ignore the NORMAL MODELS folder
 NORMAL MODELS/
 .venv
 .vscode/
