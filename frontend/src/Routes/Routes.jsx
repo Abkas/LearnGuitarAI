@@ -5,6 +5,9 @@ import Bottomnav from '../components/Bottomnav'
 import Analyzer from '../pages/Analyzer'
 import Practise from '../pages/Practise'
 import Progress from '../pages/Progress'
+import Login from '../pages/Login'
+import Signup from '../pages/Signup'
+import Account from '../pages/Account'
 
 function FeaturePage({ icon: Icon, title, description }) {
     return (
@@ -36,6 +39,9 @@ const AppRoutes = () => {
             <Route path="/analyzer" element={<Analyzer />} />
             <Route path="/practice" element={<Practise />} />
             <Route path="/progress" element={<Progress />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/account" element={<Account />} />
             <Route path="*" element={<HomePage />} />
         </RouterRoutes>
     )

@@ -1,6 +1,9 @@
 export function Card({ children, className = "", ...props }) {
   return (
-    <div className={`rounded-lg ${className}`} {...props}>
+    <div
+      className={`soft-card rounded-2xl ${className}`}
+      {...props}
+    >
       {children}
     </div>
   );

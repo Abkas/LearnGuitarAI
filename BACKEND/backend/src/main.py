@@ -14,7 +14,14 @@ load_dotenv()
 
 app = FastAPI()
 
-origins = [o.strip() for o in os.getenv("BACKEND_ALLOWED_ORIGINS", "http://localhost:5173").split(",") if o.strip()]
+origins = [
+    o.strip()
+    for o in os.getenv(
+        "BACKEND_ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174",
+    ).split(",")
+    if o.strip()
+]
 print("Allowed CORS origins:", origins)
 
 # Debug middleware to print incoming request Origin header

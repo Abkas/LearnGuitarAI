@@ -40,7 +40,7 @@ export default function HomePage() {
       <div className="mx-auto max-w-3xl px-6 pb-8 pt-10 text-center sm:pt-16">
         <div className="mb-10 flex items-center justify-between text-left text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
           <span>GuitarVision</span>
-          <span className="rounded-full border border-border bg-card/70 px-3 py-1 tracking-normal">AI practice studio</span>
+          <Link to="/login" className="rounded-full border border-border bg-card/70 px-3 py-1 tracking-normal transition-colors hover:border-primary hover:text-primary">Sign in</Link>
         </div>
         <div className="flex items-center justify-center mb-6">
           <div className="relative">
