@@ -2,10 +2,18 @@ from pymongo.mongo_client import MongoClient
 from pymongo.server_api import ServerApi
 from dotenv import load_dotenv
 import os
+from pathlib import Path
 
-load_dotenv(dotenv_path="d:/GUITARIFY/BACKEND/backend/src/.env")
+BACKEND_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(BACKEND_ROOT / ".env")
 
 uri = os.getenv("MONGODB_URI")
+
+if not uri:
+    raise RuntimeError(
+        f"MONGODB_URI is not configured. Add it to {BACKEND_ROOT / '.env'} "
+        "or set it as an environment variable."
+    )
 
 client = MongoClient(uri, server_api=ServerApi('1'))
 

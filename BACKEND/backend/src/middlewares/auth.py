@@ -4,9 +4,11 @@ from datetime import datetime, timedelta
 from dotenv import load_dotenv
 from fastapi import Depends, HTTPException, Query
 from fastapi.security import OAuth2PasswordBearer
+from pathlib import Path
 import os
 
-load_dotenv()
+BACKEND_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(BACKEND_ROOT / ".env")
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
@@ -27,7 +29,12 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 
 
 #JWT
-SECRET_KEY = os.getenv('SECRET_KEY') 
+SECRET_KEY = os.getenv('SECRET_KEY')
+if not SECRET_KEY:
+    raise RuntimeError(
+        f"SECRET_KEY is not configured. Add it to {BACKEND_ROOT / '.env'} "
+        "or set it as an environment variable."
+    )
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
