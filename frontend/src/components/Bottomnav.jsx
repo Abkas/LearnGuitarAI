@@ -14,14 +14,14 @@ function Bottomnav() {
   const pathname = location.pathname;
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-card/80 backdrop-blur-xl border-t border-border/50 z-50 shadow-soft">
-      <div className="flex items-center justify-around py-3 px-4 max-w-md mx-auto">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border/70 bg-card/95 shadow-[0_-8px_24px_rgba(25,50,45,0.08)] backdrop-blur-xl">
+      <div className="mx-auto flex max-w-lg items-center justify-around gap-1 px-4 py-2">
         {tabs.map((tab) => {
           const isActive = pathname === tab.href;
           const Icon = tab.icon;
-          const baseClass = "flex flex-col items-center justify-center py-2 px-3 rounded-xl transition-all duration-300 min-w-0 flex-1 relative";
-          const activeClass = "text-primary bg-primary/10 scale-105 shadow-soft";
-          const inactiveClass = "text-muted-foreground hover:text-foreground hover:bg-muted/50 hover:scale-105";
+          const baseClass = "relative flex min-w-0 flex-1 flex-col items-center justify-center rounded-xl px-3 py-2 transition-all duration-300";
+          const activeClass = "bg-primary/10 text-primary shadow-soft";
+          const inactiveClass = "text-muted-foreground hover:bg-muted/70 hover:text-foreground";
           return (
             <Link
               key={tab.name}

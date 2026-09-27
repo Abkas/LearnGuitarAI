@@ -101,3 +101,22 @@
 //     </div>
 //   )
 // }
+import { Award, Clock, Target, Trophy } from "lucide-react"
+import { Card, CardContent } from "../components/ui/card"
+import Bottomnav from "../components/Bottomnav"
+
+export default function Progress() {
+	const stats = [["88%", "Avg Accuracy", Target], ["7", "Day Streak", Trophy], ["198", "Total Minutes", Clock], ["12", "Songs Learned", Award]]
+	const achievements = [["7-Day Streak", "Practiced every day this week"], ["First 100 Chords", "Mastered 100 different chords"], ["Perfect Score", "Achieved 100% accuracy"], ["Song Master", "Completed 10 songs"]]
+
+	return (
+		<div className="min-h-screen bg-background pb-24">
+			<div className="mx-auto max-w-2xl space-y-6 px-6 pt-12 sm:pt-16">
+				<header className="border-l-4 border-chart-4 pl-4"><p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-chart-4">Your journey</p><h1 className="text-3xl font-bold tracking-tight text-foreground">Your Progress</h1><p className="mt-1 text-muted-foreground">Track your guitar learning journey</p></header>
+				<div className="grid grid-cols-2 gap-4">{stats.map(([value, label, Icon]) => <Card key={label} className="rounded-2xl border border-border bg-card shadow-soft"><CardContent className="p-5 text-center"><Icon className="mx-auto mb-3 h-5 w-5 text-primary" /><div className="text-3xl font-bold tracking-tight text-primary">{value}</div><div className="mt-1 text-sm text-muted-foreground">{label}</div></CardContent></Card>)}</div>
+				<Card className="rounded-2xl border border-border bg-card shadow-soft"><CardContent className="p-6"><h2 className="mb-4 flex items-center text-lg font-semibold text-foreground"><Award className="mr-2 h-5 w-5 text-chart-4" />Achievements</h2><div className="grid grid-cols-2 gap-3">{achievements.map(([title, description]) => <div key={title} className="rounded-xl border border-border bg-muted/40 p-4 text-center"><h3 className="mb-1 text-sm font-semibold text-foreground">{title}</h3><p className="text-xs leading-relaxed text-muted-foreground">{description}</p></div>)}</div></CardContent></Card>
+			</div>
+			<Bottomnav />
+		</div>
+	)
+}

@@ -1,4 +1,52 @@
-// "use client"
+import { useState } from "react"
+import { LinkIcon, Music, Upload } from "lucide-react"
+import { Link } from "react-router-dom"
+import { Card, CardContent } from "../components/ui/card"
+import Bottomnav from "../components/Bottomnav"
+
+export default function Analyzer() {
+	const [uploadMethod, setUploadMethod] = useState("file")
+	const [audioFile, setAudioFile] = useState(null)
+	const [songUrl, setSongUrl] = useState("")
+
+	return (
+		<div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30 pb-24">
+			<div className="mx-auto max-w-2xl px-6 pt-12 sm:pt-16">
+								<Link to="/" className="mb-8 inline-flex text-sm font-semibold text-muted-foreground transition-colors hover:text-primary">← Back to dashboard</Link>
+				<div className="mb-8 border-l-4 border-primary pl-4">
+					<h1 className="text-3xl font-bold tracking-tight text-foreground">Song Analyzer</h1>
+				<p className="mt-1 text-muted-foreground">Upload a song to get AI-powered chord analysis</p>
+				</div>
+				<div className="mt-8 flex rounded-xl border border-border bg-card/80 p-1 shadow-soft">
+					<button type="button" className={`flex-1 rounded-md px-4 py-2 font-medium ${uploadMethod === "file" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`} onClick={() => setUploadMethod("file")}>
+						<Upload className="mr-2 inline h-4 w-4" />Upload File
+					</button>
+					<button type="button" className={`flex-1 rounded-md px-4 py-2 font-medium ${uploadMethod === "url" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`} onClick={() => setUploadMethod("url")}>
+						<LinkIcon className="mr-2 inline h-4 w-4" />From URL
+					</button>
+				</div>
+				<form onSubmit={(event) => event.preventDefault()} className="mt-6 space-y-6">
+					{uploadMethod === "file" ? (
+							<Card className="border-2 border-dashed border-primary/30 bg-card shadow-soft">
+							<CardContent className="p-8 text-center">
+								<div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10"><Music className="h-8 w-8 text-primary" /></div>
+								<h2 className="mb-2 font-semibold text-foreground">Drop your audio file here</h2>
+								<p className="mb-5 text-muted-foreground">Supports MP3, WAV, M4A files</p>
+								<input id="audio-file" type="file" accept=".mp3,.wav,.m4a,.aac,.flac" className="sr-only" onChange={(event) => setAudioFile(event.target.files?.[0] || null)} />
+								<label htmlFor="audio-file" className="inline-flex cursor-pointer rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground hover:bg-primary/90">Choose File</label>
+								{audioFile && <p className="mt-4 text-sm text-primary">Selected: {audioFile.name}</p>}
+							</CardContent>
+						</Card>
+					) : (
+						<input type="url" value={songUrl} onChange={(event) => setSongUrl(event.target.value)} placeholder="Paste YouTube or Spotify URL here..." className="h-12 w-full rounded-md border border-border bg-card px-4 text-foreground outline-none focus:ring-2 focus:ring-primary" />
+					)}
+					<button type="submit" disabled={uploadMethod === "file" ? !audioFile : !songUrl} className="h-12 w-full rounded-md bg-primary px-4 font-semibold text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50">Analyze Song</button>
+				</form>
+			</div>
+			<Bottomnav />
+		</div>
+	)
+}
 
 // import { useState } from "react"
 // import { Upload, LinkIcon, Play, Pause, Music } from "lucide-react"

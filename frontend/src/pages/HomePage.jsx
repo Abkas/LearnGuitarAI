@@ -36,8 +36,12 @@ const features = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30 pb-20">
-      <div className="px-6 pt-16 pb-8 text-center">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30 pb-24">
+      <div className="mx-auto max-w-3xl px-6 pb-8 pt-10 text-center sm:pt-16">
+        <div className="mb-10 flex items-center justify-between text-left text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          <span>GuitarVision</span>
+          <span className="rounded-full border border-border bg-card/70 px-3 py-1 tracking-normal">AI practice studio</span>
+        </div>
         <div className="flex items-center justify-center mb-6">
           <div className="relative">
             <div className="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center shadow-glow">
@@ -48,7 +52,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        <h1 className="text-4xl font-bold text-foreground mb-3 font-[family-name:var(--font-playfair)] text-balance">
+        <h1 className="mb-3 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
           GuitarVision
         </h1>
         <p className="text-muted-foreground text-lg leading-relaxed max-w-sm mx-auto">
@@ -56,9 +60,9 @@ export default function HomePage() {
         </p>
       </div>
 
-      <div className="px-6 mb-10 space-y-4">
+      <div className="mx-auto mb-12 grid max-w-3xl gap-4 px-6 md:grid-cols-2">
         <Link to="/analyzer" className="block">
-          <Card className="gradient-primary border-0 shadow-soft hover:shadow-glow transition-all duration-300 hover:scale-[1.02]">
+          <Card className="gradient-primary rounded-2xl border-0 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-glow">
             <CardContent className="p-6">
               <div className="flex items-center space-x-4">
                 <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-sm">
@@ -77,7 +81,7 @@ export default function HomePage() {
         </Link>
 
         <Link to="/practice" className="block">
-          <Card className="bg-card hover:bg-accent/5 transition-all duration-300 border border-border shadow-soft hover:shadow-glow hover:scale-[1.01]">
+          <Card className="rounded-2xl border border-border bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:bg-accent/5 hover:shadow-glow">
             <CardContent className="p-6">
               <div className="flex items-center space-x-4">
                 <div className="w-14 h-14 gradient-accent rounded-2xl flex items-center justify-center">
@@ -93,9 +97,9 @@ export default function HomePage() {
         </Link>
       </div>
 
-      <div className="px-6">
+      <div className="mx-auto max-w-3xl px-6">
         <div className="flex items-center gap-2 mb-6">
-          <h2 className="text-2xl font-semibold text-foreground font-[family-name:var(--font-playfair)]">
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">
             App Features
           </h2>
           <div className="flex-1 h-px bg-gradient-to-r from-border to-transparent"></div>
@@ -106,7 +110,7 @@ export default function HomePage() {
             return (
               <Card
                 key={index}
-                className="bg-card border border-border shadow-soft hover:shadow-glow transition-all duration-300 hover:scale-[1.02]"
+                className="rounded-2xl border border-border bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-glow"
               >
                 <CardContent className="p-5 text-center">
                   <div

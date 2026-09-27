@@ -89,6 +89,20 @@ body {
   color: var(--foreground);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-image: radial-gradient(circle at 8% 0%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 28rem), radial-gradient(circle at 92% 18%, color-mix(in oklab, var(--primary) 8%, transparent), transparent 24rem);
+}
+
+button,
+label,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--primary) 35%, transparent);
+  outline-offset: 3px;
 }
 
 

@@ -102,3 +102,44 @@
 //     </div>
 //   )
 // }
+import { useState } from "react"
+import { Camera, Pause, Play, RotateCcw } from "lucide-react"
+import { Card, CardContent } from "../components/ui/card"
+import Bottomnav from "../components/Bottomnav"
+
+export default function Practise() {
+	const [isRecording, setIsRecording] = useState(false)
+
+	return (
+		<div className="min-h-screen bg-background pb-24">
+			<div className="mx-auto max-w-2xl space-y-6 px-6 pt-12 sm:pt-16">
+				<header className="border-l-4 border-accent pl-4">
+					<p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">Live coaching</p>
+					<h1 className="text-3xl font-bold tracking-tight text-foreground">Practice Mode</h1>
+					<p className="mt-1 text-muted-foreground">Real-time guitar chord detection</p>
+				</header>
+				<Card className="rounded-2xl border border-border bg-card shadow-soft">
+					<CardContent className="p-6">
+						<h2 className="mb-4 flex items-center text-lg font-semibold text-foreground"><Camera className="mr-2 h-5 w-5" />Camera View</h2>
+						<div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-lg bg-muted">
+							<div className="text-center"><Camera className="mx-auto mb-2 h-12 w-12 text-muted-foreground" /><p className="text-muted-foreground">{isRecording ? "Recording your guitar..." : "Camera ready"}</p></div>
+							{isRecording && <div className="absolute right-4 top-4 h-3 w-3 animate-pulse rounded-full bg-destructive" />}
+						</div>
+						<button type="button" onClick={() => setIsRecording(!isRecording)} className="mx-auto mt-4 flex items-center rounded-md bg-primary px-5 py-3 font-semibold text-primary-foreground hover:bg-primary/90">
+							{isRecording ? <><Pause className="mr-2 h-4 w-4" />Stop Practice</> : <><Play className="mr-2 h-4 w-4" />Start Practice</>}
+						</button>
+					</CardContent>
+				</Card>
+				<Card className="rounded-2xl border border-border bg-card shadow-soft">
+					<CardContent className="p-6">
+						<h2 className="mb-4 text-lg font-semibold text-foreground">Practice Song</h2>
+						<div className="mb-5 flex items-center justify-between"><div><h3 className="font-semibold text-foreground">Yesterday - The Beatles</h3><p className="text-sm text-muted-foreground">Beginner Level</p></div><button type="button" className="flex items-center rounded-md border border-border px-3 py-2 text-sm text-foreground"><RotateCcw className="mr-2 h-4 w-4" />Restart</button></div>
+						<p className="mb-2 text-sm text-muted-foreground">Next chords:</p>
+						<div className="flex gap-2">{["Am", "F", "C", "G"].map((chord, index) => <div key={chord} className={`rounded-lg px-3 py-2 font-semibold ${index === 0 ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>{chord}</div>)}</div>
+					</CardContent>
+				</Card>
+			</div>
+			<Bottomnav />
+		</div>
+	)
+}
